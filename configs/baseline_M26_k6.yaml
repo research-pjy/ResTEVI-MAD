@@ -1,0 +1,41 @@
+exp_name: baseline_M26_k6
+seed: 42
+data_dir: "./data"
+num_workers: 4
+use_residual: false
+
+model:
+  img_size: 28
+  patch_size: 4
+  in_chans: 3
+  width: 192
+  layers: 6
+  heads: 6
+  embed_dim: 18
+  vocab_size: 28
+  max_len: 6
+  eos_id: 27
+  dropout: 0.0
+
+sae:
+  num_latents: 26
+  k: 6
+  aux_k: 18
+  dead_steps_threshold: 200
+  aux_coef: 0.03125
+
+train:
+  epochs: 50
+  batch_size: 512
+  lr: 1.0e-3
+  weight_decay: 0.01
+  sae_lr: 5.0e-3
+  sae_weight_decay: 0.0
+  lambda_rec: 0.5
+  lambda_orth: 0.0
+  warmup_frac: 0.25
+  ramp_epochs: 8
+  stop_grad_z: false
+  residual_detach: false
+  lambda_sparse_clip: 0.0
+  eval_every: 10

@@ -1,0 +1,18 @@
+# Model checkpoints
+*.pt
+*.pth
+
+# Datasets
+data/MNIST/
+
+# Experiment outputs
+runs/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter / OS
+.ipynb_checkpoints/
+.DS_Store
